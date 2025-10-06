@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -165,7 +166,8 @@ class TestNotebookPageTemplate(unittest.TestCase):
             self.mode,
         )
 
-        assert head in result
+        pattern = r"(?s)<head.*" + re.escape(head) + r".*</head"
+        assert re.search(pattern, result), "head content not found between <head...> and </head>"
         _assert_no_leftover_replacements(result)
 
     def test_notebook_page_template_with_custom_css_config(self) -> None:
